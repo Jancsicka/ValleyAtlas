@@ -1,0 +1,68 @@
+// Hash routes support browser Back without losing catalogue filters.
+let current=null;
+let lastScroll=0;
+function navigate(){
+  const hash=location.hash||'#home';
+  const inLab=hash==='#traits';
+  const previous=current;
+  current=hash.startsWith('#item/')?itemByKey.get(decodeURIComponent(hash.slice(6))):null;
+  if(!$('catalogue').hidden && (inLab||current))lastScroll=window.scrollY||0;
+  $('entry').hidden=!current;
+  $('lab').hidden=!inLab;
+  $('catalogue').hidden=!!current||inLab;
+  document.title='Valley Atlas • Stardew Valley';
+  if(inLab)labView();
+  else if(current)details(current);
+  else render();
+  window.scrollTo?.(0,current||inLab?0:lastScroll);
+}
+function reset(){
+  cat='';page=0;only=combo=false;
+  for(const id of ['q','season','mod','sort'])$(id).value='';
+  $('extra').checked=false;setup();
+}
+function changeLanguage(value){
+  hu=value;
+  try{localStorage.valleyLang=hu?'hu':'en'}catch{}
+  setup();
+  if(current)details(current);
+  if(location.hash==='#traits')labView();
+}
+$('en').onclick=()=>changeLanguage(false);
+$('hu').onclick=()=>changeLanguage(true);
+$('info').onclick=info;
+$('book').onclick=$('combo').onclick=()=>{location.hash='traits';window.scrollTo(0,0)};
+$('extra').onchange=()=>{page=0;setup()};
+$('fav').onclick=()=>{only=!only;page=0;render()};
+$('reset').onclick=reset;
+$('cat').onchange=()=>{cat=$('cat').value;page=0;render()};
+for(const id of ['q','season','mod','sort'])$(id).oninput=()=>{page=0;render()};
+document.addEventListener('keydown',e=>{
+  if(e.key==='/'&&!$('detail').open&&!$('catalogue').hidden){e.preventDefault();$('q').focus()}
+});
+document.addEventListener('click',e=>{
+  if(e.target.closest('a'))return;
+  const target=e.target.closest('[data-star],[data-id],[data-step],[data-cat],[data-clear],[data-pair]');
+  if(!target)return;
+  const x=target.dataset;
+  if('pair' in x){
+    parents=dictOf(data[x.pair]).Splice.split(' + ');
+    labView();$('outcome').scrollIntoView({block:'center'});
+  }else if('star' in x){
+    const k=data[x.star].k;
+    stars.has(k)?stars.delete(k):stars.add(k);
+    try{localStorage.valleyStars=JSON.stringify([...stars])}catch{}
+    render();if(current)details(current);
+  }else if('id' in x)go(data[x.id]);
+  else if('clear'in x)reset();
+  else if('cat'in x){
+    if(x.cat==='Traits'||x.cat==='Guide'){location.hash='traits';return}
+    cat=x.cat;page=0;render();if(scrollY>250)$('tools').scrollIntoView();
+  }else if('step'in x){page+=Number(x.step);render();$('tools').scrollIntoView()}
+});
+window.addEventListener('hashchange',navigate);
+setup();
+const oldURL=new URLSearchParams(location.search);
+if(!location.hash&&oldURL.has('id'))location.hash=href({k:oldURL.get('id')});
+else if(!location.hash&&oldURL.has('guide'))location.hash='traits';
+navigate();
