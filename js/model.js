@@ -2,14 +2,16 @@
 let hu=false,stars=new Set(),cat='',only=false,combo=false,page=0,pageSize=24;
 try{hu=localStorage.valleyLang==='hu';
   stars=new Set(JSON.parse(localStorage.valleyStars||'[]'))}catch{}
-const t=(a,b)=>hu?b:a,lab=x=>hu&&dict[x]?dict[x]:({HomeRegion:'Region',BirthDay:'Birthday',BirthSeason:'Birth season',CanBeRomanced:'Romance',BuildCost:'Build cost',PurchasePrice:'Purchase price',MinDamage:'Min damage',MaxDamage:'Max damage',ArtifactSpots:'Artifact spots',UnlockCondition:'Unlock condition',Price:'Base price',both:'Any weather',Tiles:'Max. tiles',Props:'Decor & props',Guide:'Field guide',Fruit:'Tree harvests',Orders:'Special orders',Recipes:'All recipes'}[x]||x),mn=r=>mods[r.m]||r.m,nm=r=>hu&&r.h?r.h:r.n,optional=r=>!mods[r.m],all=data.filter(r=>!optional(r)).length,has=(r,k)=>r.f.some(f=>f[0]==k),inCat=(r,c)=>!c||r.c===c||(c=='Recipes'&&(has(r,'Cook')||has(r,'Craft')));
+const t=(a,b)=>hu?b:a,lab=x=>hu&&dict[x]?dict[x]:({HomeRegion:'Region',BirthDay:'Birthday',BirthSeason:'Birth season',CanBeRomanced:'Romance',BuildCost:'Build cost',PurchasePrice:'Purchase price',MinDamage:'Min damage',MaxDamage:'Max damage',ArtifactSpots:'Artifact spots',UnlockCondition:'Unlock condition',Price:'Base price',both:'Any weather',Tiles:'Max. tiles',Props:'Decor & props',Guide:'Field guide',Fruit:'Tree harvests',Orders:'Special orders',Recipes:'All recipes'}[x]||x),mn=r=>mods[r.m]||r.m,nm=r=>hu&&r.h?r.h:r.n,optional=r=>!mods[r.m],all=mainRows.filter(r=>!optional(r)).length,has=(r,k)=>r.f.some(f=>f[0]==k),inCat=(r,c)=>!c||r.c===c||(c=='Recipes'&&(has(r,'Cook')||has(r,'Craft')));
 const byName=new Map(),best=['Fish','Seed shop','Shop','Drop','Buried','ArtifactSpots','Forage','Splice','Cook','Craft','Machine','Animal','Home','Area','Event','Reference','Plant','Harvest','Goal','Requester','House','Method','Output','Build','UnlockCondition','Recipe shop','Mail','Source','Material','Unlock','Type','Condition'];
 const featured=['Fairy Betta','Cucumber','Sophia','Mountain Mistbloom','Blue Moon Wine','Sen','Parsnip','Ancient Fiber','Chimera','Bladetail Sturgeon','Chocofruit','Aegis Elixir','Gold Carrot'];
 
 function format(k,v){
+ v=readable(k,v);
  if(['Growth','Regrowth'].includes(k))return v+t(' days',' nap');
  if(['Price','PurchasePrice','BuildCost'].includes(k))return v+'g';
- if(k=='Unlock'&&/^f \S+ \d+$/.test(v))return v.slice(2).replace(/ (\d+)$/,' ♥$1');
+ if(k==='Unlock'&&v==='none')return t('No extra requirement','Nincs külön feltétel');
+ if(k==='Unlock'&&/^f \S+ \d+$/.test(v))return v.slice(2).replace(/ (\d+)$/,' ♥$1');
  if(k=='SMAPI')return t('34 errors in the log. Settings only, operation unconfirmed.','34 hiba a naplóban. Csak beállítások, a működés nincs igazolva.');
  if(k=='Weather'||k=='Movement'||k=='BirthSeason'||k=='Method'||k=='CanBeRomanced')return lab(v.toLowerCase() in dict?v.toLowerCase():v);
  if(hu && k==='Time' && v==='Any')return 'Egész nap';

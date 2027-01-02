@@ -29,8 +29,16 @@ function labView(){
     '<details><summary>'+t('Read the full guide','Részletes útmutató')+'</summary>'+data.filter(r=>r.c==='Guide').map(r=>'<h3>'+esc(nm(r))+'</h3><p>'+esc(t(r.d,r.b))+'</p>').join('')+'</details>'+
     '<div class="breeding"><div class="selectors">'+box(0)+'<strong>+</strong>'+box(1)+'</div><div id="outcome" aria-live="polite"></div></div>'+
     '<div class="line"><h2>'+t('All traits','Minden tulajdonság')+' · A–Z</h2><small>'+traits.length+'</small></div>'+
-    '<div class="traitList">'+sorted.map(r=>'<div class="trait"><h3>'+itemLink(r)+'</h3><p>'+esc(t(r.d,r.b))+'</p>'+
+    '<input type="search" id="traitQuery" placeholder="'+t('Search traits…','Tulajdonság keresése…')+'"><div class="traitList">'+sorted.map(r=>'<div class="trait"><h3>'+icon(r,26)+itemLink(r)+'</h3><p>'+esc(t(r.d,r.b))+'</p>'+
     (has(r,'Splice')?'<button data-pair="'+r.id+'">'+esc(dictOf(r).Splice.split(' + ').map(n=>nm(traits.find(o=>o.n===n))).join(' + '))+' ↗</button>':'')+'</div>').join('')+'</div>';
   for(const i of [0,1])$('parent'+i).onchange=e=>{parents[i]=e.target.value;drawResult()};
+  const query=$('traitQuery');
+  if(query)query.oninput=()=>{
+    const q=norm(query.value);
+    const cards=$('lab').querySelectorAll('.trait');
+    let count=0;
+    cards.forEach((card,j)=>{card.hidden=!sorted[j].title.includes(q);if(!card.hidden)count++});
+    $('lab').querySelector('.line small').textContent=count;
+  };
   drawResult();
 }

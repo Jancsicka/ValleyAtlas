@@ -6,9 +6,29 @@ Csomagold ki a teljes ZIP-et. Az index.html fájlt dupla kattintással megnyitha
 
 Az első megnyitás nyelve angol. A HU gomb magyarra vált. A böngésző helyi tárhelyén a kedvencek és a nyelv menthetők. A fájlból megnyitott oldalak tárolása böngészőfüggő.
 
+## Újdonságok a 3.1 verzióban
+
+A térképek áttekintéssel nyílnak meg. A zöld pont helyszínt jelöl, a barna boltikon kínálatot nyit. A térkép alatti nevekkel egymáshoz közeli célok is kiválaszthatók. A ↗ másik térképre utal. A Hydraulics fül szünetel, az adatai kereshetők maradtak.
+
+A data/vendors.js fájl térképenként csoportosítja a jelölőket. A data/stock.js tárolja az árukat, az árakat és feltételeket. A ≈ jelű ár becslés a tárgy alapárának kétszereséből és az elérhető bolti szorzókból. Egyes árak, nevek, pultok és ünnepi ajánlatok hiányozhatnak. A feltételek rövidítettek. Az egy helyen működő pultok között a bolti listában válthatsz.
+
+Az NPC-k keresője a név és az imádott tárgyak alapján keres. A data/preferences.js tartalmazza a kiegészítő ízlésadatokat, a data/schedules.js a napirendváltozatokat. A modok időpontjaihoz a célmező X / Y értéke tartozhat. Az alapjáték útvonalai a wiki leírásaiból automatikusan rövidített helyszínek, így egyes pontok tévesek vagy hiányosak lehetnek. Az időjárás, események, mentésállapot és modbeállítások módosíthatják a napot. Egyes feltételek, helynevek és tárgynevek magyar nézetben is angolul láthatók.
+
+A bolti és napirendi adatokhoz az eredeti modcsomagok mellett a Stardew Valley Wiki, a Ridgeside Village Wiki és a Stardew Valley Expanded Wiki táblázatait is felhasználtuk.
+
+## Katalógus
+
+A főoldal 2315 bejegyzést keres. A Crop Traits 135 bejegyzése külön fülön érhető el. A 27 opcionális adatlapot a főoldali jelölőnégyzettel lehet bekapcsolni.
+
+A fejléc alatti sorból válassz csomagot. Telefonon oldalra húzhatod a füleket. A világtérképeken összesen 79 terület választható ki. Két pont között kattintva a legközelebbi jelölő nyílik meg. Az SVE többek között a Highlands és a Crimson Badlands térképét is tartalmazza. A Lurking in the Dark az East Scarp térképét használja.
+
+A térképek tájékoztató jellegűek, a pontok bejáratokat és térképen kívüli helyeket is képviselhetnek. A képek egy része a világtérkép nagyított részlete. Az NPC-listák lakókat és látogatókat mutatnak, a játékóra szerinti aktuális pozíciójuk nincs követve. Az elérhetőség évszak, küldetés, időjárás és beállítás szerint változik.
+
+A 18 termelő állatnál a napi vagy többnapos alapidő és a nyers termékek értéke szerepel. A gépi átalakítások és a receptek eladási értékei bruttó összegek. A szükséges további hozzávalók költsége nincs levonva. A minőséget külön jelölés hiányában normálnak tekintjük. A modfájlokban szereplő vételár és a játékbeli bolti ár eltérhet. Egyes történeti jelenetek pontos neve, ritka tavi termékek értéke és futás közbeni átalakítások nem ismertek.
+
 ## Használat
 
-- A / billentyű a keresőre ugrik. Az ékezetek elhagyhatók. Próbáld ki a gyemantponty, pasztinak, SVE, copper ore és Chimera keresést.
+- A / billentyű a keresőre ugrik. Az ékezetek elhagyhatók. Próbáld ki a gyemantponty, pasztinak, SVE, copper ore és Starfruit keresést.
 - A kártyák és az ajándékok ugyanazon a lapon nyílnak meg. A böngésző Vissza gombja a korábbi nézethez visz. A csillag menti a bejegyzést.
 - A Crop Traits oldal a kalkulátort és a 127 tulajdonságot tartalmazza. A 44 ismert párosítást mindkét sorrendben felismeri. A találat lehetséges eredmény.
 - A feldolgozási sorokban a gép alatt látható az idő. A halastó naponta sorsol, a termékek a népességtől is függnek. A feldolgozási lista válogatás, a modbeállítások módosíthatják.
@@ -23,7 +43,7 @@ A hat csomag statikus állapotát dolgoztuk fel a feltöltött fájlokból. Azon
 
 | Csomag | Verzió | Bejegyzés |
 | --- | --- | ---: |
-| Stardew Valley | 1.6.15, válogatás | 978 |
+| Stardew Valley | 1.6.15, válogatás | 988 |
 | Stardew Valley Expanded | 1.15.11 | 567 |
 | Ridgeside Village | 2.5.17 | 456 |
 | East Scarp | 3.0.9 | 291 |
@@ -31,13 +51,13 @@ A hat csomag statikus állapotát dolgoztuk fel a feltöltött fájlokból. Azon
 | Crop Traits | 1.0.2 | 135 |
 | Hydraulics | 3.1.3 | 5 |
 
-A 2440 tétel tartalmaz helyszín- és eseményváltozatokat, díszleteket, valamint feltételesen betöltődő adatokat. Egyes értékek több feltételes bejegyzést egyesítenek. A csak futás közben vagy eseménykódban eldőlő beszerzést, a teljes párbeszédanyagot és minden lehetséges módosítót a katalógus nem tartalmazza. A részleteknél a meghatározó fájl látható. Kapcsolt árak és feltételek más fájlokból is származnak. A feltételkódok azonosítók. Az angol eredeti szöveg és egyes technikai mezők magyar nézetben is angolul maradnak. A magyar tárgynevek tájékoztató fordítások.
+A 2450 tétel tartalmaz helyszín- és eseményváltozatokat, díszleteket, valamint feltételesen betöltődő adatokat. Egyes értékek több feltételes bejegyzést egyesítenek. A csak futás közben vagy eseménykódban eldőlő beszerzést, a teljes párbeszédanyagot és minden lehetséges módosítót a katalógus nem tartalmazza. A részleteknél a meghatározó fájl látható. Kapcsolt árak és feltételek más fájlokból is származnak. A feltételkódok azonosítók. Az angol eredeti szöveg és egyes technikai mezők magyar nézetben is angolul maradnak. A magyar tárgynevek tájékoztató fordítások.
 
 Az East Scarp EnableAdditionalCrops beállítása aktív. A Hydraulics csomagban csak a beállítások, programfájl, nyelvi fájlok és verzióleírás volt. A napló 34 hibát jelez, ezek okát a modlista nem írja le. Az öntözési számok a konfigurációt mutatják. A Crop Traits párok a feltöltött programfájlban szereplő tulajdonságnevekből származnak. A változó számértékeket a Field Notes mutatja játék közben. A 27 opcionális tétel a korábbi oldalról származik, a kapcsolódó csomagok nélkül nem volt ellenőrizhető.
 
 ## Képek és forrásmegjelölés
 
-A modok eredeti képlapjait a feltöltött ZIP-ekből vettük át, az egyes részleteket CSS jeleníti meg. A saját kép nélküli kártyákon üres képikon látszik. A helyszín, esemény, egyes állatok és tulajdonságok gyakran nem rendelkeznek önálló tárgyikonnal. Az alapjáték képeit az oldal a Stardew Valley Wiki kiszolgálójáról kéri le. Ha a letöltés sikertelen, az adatlap a kép helyén jelzést mutat.
+A modok eredeti képlapjait a feltöltött ZIP-ekből vettük át, az egyes részleteket CSS jeleníti meg. A webes képek a projekt assets/web mappájában találhatók. A fájlnevekhez tartozó forrásjegyzéket a CREDITS.txt, a párosításokat a data/web-images.js tartalmazza. A rombusz és a Szemléltető kép felirat illusztrációt jelöl. Ha van külön online kép, a böngésző azt is megpróbálja betölteni. A helyszínképek tájékozódáshoz használhatók, a pontos megjelenési mezők változnak.
 
 - https://stardewvalleywiki.com/ • alapjáték, képek, receptek, boltok, felszerelés, karakterek, közösségi wiki. A wiki tartalmainak feltételei a wiki láblécében találhatók.
 - https://stardewpricedb.com/selling-prices/ és https://stardewpricedb.com/fishing/ • alapárak és horgászati adatok.
@@ -60,6 +80,13 @@ A projekt UTF-8 kódolású. Nincs fordítási lépés vagy kötelező külső p
 | js/traits.js | Keresztezési kalkulátor |
 | js/locations.js | Térképek, nagyítás és útvonalak |
 | assets/maps | Régiótérkép és SVG terepvázlatok |
+| data/regions.js | Térképlapok, koordináták és környékek |
+| js/atlas.js | Csomagfülek, térképek és saját keresők |
+| js/organize.js | Kategóriák és adatjavítások |
+| js/conditions.js | Feloldási feltételek szövege |
+| js/uses.js | Receptkapcsolatok és állati termékek |
+| data/ponds.js | Modolt tavak népességi küszöbei és hozamai |
+| data/sell.js | Alapárak és tárgyazonosítók |
 | js/events.js | Gombok, billentyűk, kedvencek |
 | data/*.js | Külön szerkeszthető adatlista csomagonként |
 | assets/*.png | Helyi képlapok |
@@ -72,8 +99,8 @@ Az ellenőrzéshez a projekt gyökerében futtasd a node tests/check.cjs parancs
 ## Képek pótlása az index.html-ben
 
 1. Másold a képet az assets/custom mappába. Használj egyedi fájlnevet, például kodvirag-erdo.png.
-2. Magyar nézetben a Kiegészítendő, angolul az Image needed alatt találod az azonosítót. Keresd meg Ctrl+F-fel az index.html fájlban. A névvel is kereshetsz.
-3. Az adott img sorban a src="" helyére írd be, hogy src="assets/custom/kodvirag-erdo.png". Hagyd meg az azonosítót és a fájl tényleges kiterjesztését.
-4. Mentsd a HTML-t, majd frissítsd az oldalt. Ha elírtad az útvonalat, a jelölés újra látszik.
+2. Az index.html fájlban Ctrl+F-fel keresd a képhez tartozó angol nevet. A spot- kezdetű azonosítók a külön lelőhelyekhez tartoznak.
+3. Az img sorban a src="" helyére írd be, hogy src="assets/custom/kodvirag-erdo.png". Hagyd meg az azonosítót és a fájl tényleges kiterjesztését.
+4. Mentsd a HTML-t, majd frissítsd az oldalt. Az egyedi kép elsőbbséget élvez. Hibás vagy üres útvonalnál megjelenik az alapértelmezett kép.
 
-A spot- kezdetű sorok a lelőhelyhez tartoznak. A ködvirág erdei és barlangi környezetéhez külön képet használhatsz. A további sorok a saját kép nélküli adatlapokhoz és az opcionálisan helyi képre cserélhető online képekhez tartoznak. Az online képek üres src esetén az eredeti címről töltődnek. Az ábrák megjelenítését a js/pictures.js kezeli.
+A 2.2-es változat új bejegyzései a vanilla.js könyveinél találhatók. A háttér élességét a css/theme.css body::before szabályában a blur(3px) módosításával állíthatod.

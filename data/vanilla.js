@@ -1,4 +1,4 @@
-// vanilla • UTF-8
+// Vanilla • UTF-8
 data.push(...[
   {
     "n": "Aged Roe",
@@ -24966,9 +24966,9 @@ data.push(...[
     "c": "Books",
     "m": "V",
     "k": "vanilla.Price Catalogue",
-    "h": "",
-    "d": "",
-    "b": "",
+    "h": "Árjegyzék",
+    "d": "Hover over an item in your inventory to check its selling price. Extra copies give no XP.",
+    "b": "A hátizsákban a tárgy fölé húzva az egeret láthatod az eladási árát. Újraolvasásért nem jár tapasztalatpont.",
     "s": [],
     "f": [
       [
@@ -24988,9 +24988,9 @@ data.push(...[
     "c": "Books",
     "m": "V",
     "k": "vanilla.Mapping Cave Systems",
-    "h": "",
-    "d": "",
-    "b": "",
+    "h": "Barlangrendszerek feltérképezése",
+    "d": "Marlon charges half his usual fee to recover items lost in combat. Each extra copy grants 100 Combat XP.",
+    "b": "Marlon féláron szerzi vissza a harcban elveszített tárgyaidat. Minden további példány jutalma 100 harci TP.",
     "s": [],
     "f": [
       [
@@ -25010,9 +25010,9 @@ data.push(...[
     "c": "Books",
     "m": "V",
     "k": "vanilla.Way Of The Wind pt. 1",
-    "h": "",
-    "d": "",
-    "b": "",
+    "h": "A szél útja 1.",
+    "d": "Permanently increases running speed. Read this volume to unlock the second one at the Bookseller. Each extra copy grants 20 XP per skill.",
+    "b": "Tartósan növeli a futási sebességedet. Ezután a könyvárusnál a második kötet is elérhetővé válik. Minden további példány jutalma képességenként 20 TP.",
     "s": [],
     "f": [
       [
@@ -25032,9 +25032,9 @@ data.push(...[
     "c": "Books",
     "m": "V",
     "k": "vanilla.Way Of The Wind pt. 2",
-    "h": "",
-    "d": "",
-    "b": "",
+    "h": "A szél útja 2.",
+    "d": "Adds a second running speed bonus on top of the first volume. Each extra copy grants 20 XP per skill.",
+    "b": "Az első kötet bónuszán felül tovább gyorsítja a futást. Minden további példány jutalma képességenként 20 TP.",
     "s": [],
     "f": [
       [
@@ -25054,9 +25054,9 @@ data.push(...[
     "c": "Books",
     "m": "V",
     "k": "vanilla.Monster Compendium",
-    "h": "",
-    "d": "",
-    "b": "",
+    "h": "Szörnyhatározó",
+    "d": "A defeated monster can occasionally leave twice its usual loot. Each extra copy grants 100 Combat XP.",
+    "b": "A legyőzött szörnyek néha kétszer annyi zsákmányt hagynak hátra. Minden további példány jutalma 100 harci TP.",
     "s": [],
     "f": [
       [
@@ -25076,9 +25076,9 @@ data.push(...[
     "c": "Books",
     "m": "V",
     "k": "vanilla.Friendship 101",
-    "h": "",
-    "d": "",
-    "b": "",
+    "h": "A barátkozás alapjai",
+    "d": "Increases the friendship points you earn with villagers. Each extra copy grants 20 XP per skill.",
+    "b": "Több barátságpontot szerezhetsz a falulakóknál. Minden további példány jutalma képességenként 20 TP.",
     "s": [],
     "f": [
       [
@@ -25098,9 +25098,9 @@ data.push(...[
     "c": "Books",
     "m": "V",
     "k": "vanilla.Jack Be Nimble, Jack Be Thick",
-    "h": "",
-    "d": "",
-    "b": "",
+    "h": "Fürge és szívós",
+    "d": "Adds one permanent point of Defense to reduce incoming damage. Each extra copy grants 100 Combat XP.",
+    "b": "Tartósan egy ponttal növeli a védelmedet, így kevesebbet sebződsz. Minden további példány jutalma 100 harci TP.",
     "s": [],
     "f": [
       [
@@ -25120,9 +25120,9 @@ data.push(...[
     "c": "Books",
     "m": "V",
     "k": "vanilla.Woody's Secret",
-    "h": "",
-    "d": "",
-    "b": "",
+    "h": "Woody titka",
+    "d": "Each tree you cut down has a 5% chance to give twice as much wood. Each extra copy grants 100 Foraging XP.",
+    "b": "Fakivágáskor 5% eséllyel kétszer annyi fát kapsz. Minden további példány jutalma 100 gyűjtögetési TP.",
     "s": [],
     "f": [
       [
@@ -25142,9 +25142,9 @@ data.push(...[
     "c": "Books",
     "m": "V",
     "k": "vanilla.Raccoon Journal",
-    "h": "",
-    "d": "",
-    "b": "",
+    "h": "Mosómedvenapló",
+    "d": "Clearing weeds is more likely to produce Mixed Seeds. Each extra copy grants 100 Foraging XP.",
+    "b": "Gazirtás közben gyakrabban találsz vegyes magokat. Minden további példány jutalma 100 gyűjtögetési TP.",
     "s": [],
     "f": [
       [
@@ -25164,9 +25164,9 @@ data.push(...[
     "c": "Books",
     "m": "V",
     "k": "vanilla.Jewels Of The Sea",
-    "h": "",
-    "d": "",
-    "b": "",
+    "h": "A tenger ékkövei",
+    "d": "Fishing treasure chests can contain roe from the fish you just caught. Each extra copy grants 100 Fishing XP.",
+    "b": "A horgászat során kifogott kincsesládában a most fogott hal ikrája is lehet. Minden további példány jutalma 100 horgászati TP.",
     "s": [],
     "f": [
       [
@@ -25186,9 +25186,9 @@ data.push(...[
     "c": "Books",
     "m": "V",
     "k": "vanilla.Dwarvish Safety Manual",
-    "h": "",
-    "d": "",
-    "b": "",
+    "h": "Törp biztonsági kézikönyv",
+    "d": "Reduces the damage you take from bomb explosions by a quarter. Each extra copy grants 100 Mining XP.",
+    "b": "A bombarobbanások 25%-kal kevesebbet sebeznek rajtad. Minden további példány jutalma 100 bányászati TP.",
     "s": [],
     "f": [
       [
@@ -25208,9 +25208,9 @@ data.push(...[
     "c": "Books",
     "m": "V",
     "k": "vanilla.The Art O' Crabbing",
-    "h": "",
-    "d": "",
-    "b": "",
+    "h": "A rákászat művészete",
+    "d": "Each crab pot has a one-in-four chance to double its catch. Each extra copy grants 100 Fishing XP.",
+    "b": "A rákcsapdák 25% eséllyel dupla fogást adnak. Minden további példány jutalma 100 horgászati TP.",
     "s": [],
     "f": [
       [
@@ -25230,9 +25230,9 @@ data.push(...[
     "c": "Books",
     "m": "V",
     "k": "vanilla.The Alleyway Buffet",
-    "h": "",
-    "d": "",
-    "b": "",
+    "h": "Sikátori büfé",
+    "d": "Searching a trash can is more likely to turn up an item. Each extra copy grants 100 Foraging XP.",
+    "b": "Gyakrabban találsz tárgyat, amikor átnézed a kukákat. Minden további példány jutalma 100 gyűjtögetési TP.",
     "s": [],
     "f": [
       [
@@ -25252,9 +25252,9 @@ data.push(...[
     "c": "Books",
     "m": "V",
     "k": "vanilla.The Diamond Hunter",
-    "h": "",
-    "d": "",
-    "b": "",
+    "h": "A gyémántvadász",
+    "d": "Even ordinary rocks can yield a diamond when broken with your pickaxe. Each extra copy grants 100 Mining XP.",
+    "b": "Csákánnyal a közönséges kövekből is szerezhetsz gyémántot. Minden további példány jutalma 100 bányászati TP.",
     "s": [],
     "f": [
       [
@@ -25270,9 +25270,9 @@ data.push(...[
     "c": "Books",
     "m": "V",
     "k": "vanilla.Book of Mysteries",
-    "h": "",
-    "d": "",
-    "b": "",
+    "h": "A rejtélyek könyve",
+    "d": "Slightly improves your odds of finding Mystery Boxes. Each extra copy grants 20 XP per skill.",
+    "b": "Kissé növeli a rejtélyes dobozok megtalálásának esélyét. Minden további példány jutalma képességenként 20 TP.",
     "s": [],
     "f": [
       [
@@ -25288,9 +25288,9 @@ data.push(...[
     "c": "Books",
     "m": "V",
     "k": "vanilla.Horse: The Book",
-    "h": "",
-    "d": "",
-    "b": "",
+    "h": "Lovas kézikönyv",
+    "d": "Increases travel speed while mounted on your horse. Each extra copy grants 20 XP per skill.",
+    "b": "Gyorsabban haladsz, amikor lóháton közlekedsz. Minden további példány jutalma képességenként 20 TP.",
     "s": [],
     "f": [
       [
@@ -25310,9 +25310,9 @@ data.push(...[
     "c": "Books",
     "m": "V",
     "k": "vanilla.Treasure Appraisal Guide",
-    "h": "",
-    "d": "",
-    "b": "",
+    "h": "Kincsértékelési útmutató",
+    "d": "Increases the sale price of artifacts. Useful when selling spare museum finds. Each extra copy grants 20 XP per skill.",
+    "b": "Magasabb áron adhatod el a régiségeket. Különösen a múzeumnak már leadott leletek másodpéldányainál hasznos. Minden további példány jutalma képességenként 20 TP.",
     "s": [],
     "f": [
       [
@@ -25332,9 +25332,9 @@ data.push(...[
     "c": "Books",
     "m": "V",
     "k": "vanilla.Ol' Slitherlegs",
-    "h": "",
-    "d": "",
-    "b": "",
+    "h": "Fürge lábak",
+    "d": "Reduces the slowdown when running through tall grass or crops. Each extra copy grants 20 XP per skill.",
+    "b": "Kevésbé lassít le a magas fű és a vetemény, ha átfutsz rajtuk. Minden további példány jutalma képességenként 20 TP.",
     "s": [],
     "f": [
       [
@@ -25354,9 +25354,9 @@ data.push(...[
     "c": "Books",
     "m": "V",
     "k": "vanilla.Animal Catalogue",
-    "h": "",
-    "d": "",
-    "b": "",
+    "h": "Állatkatalógus",
+    "d": "Shop at Marnie's counter even when she is away, as long as you can enter the ranch. Extra copies give no XP.",
+    "b": "Ha be tudsz menni a boltba, Marnie távollétében is vásárolhatsz a pultjánál. Újraolvasásért nem jár tapasztalatpont.",
     "s": [],
     "f": [
       [
@@ -25764,9 +25764,9 @@ data.push(...[
     "c": "Books",
     "m": "V",
     "k": "vanilla.Bait And Bobber",
-    "h": "",
-    "d": "",
-    "b": "",
+    "h": "Csali és úszó",
+    "d": "Each copy grants 250 Fishing XP.",
+    "b": "Minden elolvasott példány 250 horgásztapasztalatot ad.",
     "s": [],
     "f": [
       [
@@ -25782,9 +25782,9 @@ data.push(...[
     "c": "Books",
     "m": "V",
     "k": "vanilla.Book Of Stars",
-    "h": "",
-    "d": "",
-    "b": "",
+    "h": "A csillagok könyve",
+    "d": "Gain 250 XP in each of the five skills, or 1,125 Mastery points after unlocking the Mastery Cave.",
+    "b": "Mind az öt képességhez 250 tapasztalatpontot kapsz. A mesterségbarlang megnyitása után ez 1125 mesterségpontot ér.",
     "s": [],
     "f": [
       [
@@ -25800,9 +25800,9 @@ data.push(...[
     "c": "Books",
     "m": "V",
     "k": "vanilla.Combat Quarterly",
-    "h": "",
-    "d": "",
-    "b": "",
+    "h": "Harci szemle",
+    "d": "Each copy grants 250 Combat XP.",
+    "b": "Minden elolvasott példány 250 harci tapasztalatpontot ad.",
     "s": [],
     "f": [
       [
@@ -25818,9 +25818,9 @@ data.push(...[
     "c": "Books",
     "m": "V",
     "k": "vanilla.Mining Monthly",
-    "h": "",
-    "d": "",
-    "b": "",
+    "h": "Bányászati havilap",
+    "d": "Each copy grants 250 Mining XP.",
+    "b": "Minden elolvasott példány 250 bányászati tapasztalatpontot ad.",
     "s": [],
     "f": [
       [
@@ -25836,9 +25836,9 @@ data.push(...[
     "c": "Books",
     "m": "V",
     "k": "vanilla.Stardew Valley Almanac",
-    "h": "",
-    "d": "",
-    "b": "",
+    "h": "Stardew Valley évkönyv",
+    "d": "Gain 250 Farming XP, or 125 Mastery points after unlocking the Mastery Cave.",
+    "b": "250 gazdálkodási tapasztalatpontot kapsz, a mesterségbarlang megnyitása után pedig 125 mesterségpontot.",
     "s": [],
     "f": [
       [
@@ -25854,9 +25854,9 @@ data.push(...[
     "c": "Books",
     "m": "V",
     "k": "vanilla.Woodcutter's Weekly",
-    "h": "",
-    "d": "",
-    "b": "",
+    "h": "Favágók hetilapja",
+    "d": "Each copy grants 250 Foraging XP.",
+    "b": "Minden elolvasott példány 250 gyűjtögetési tapasztalatpontot ad.",
     "s": [],
     "f": [
       [
@@ -25872,9 +25872,9 @@ data.push(...[
     "c": "Books",
     "m": "V",
     "k": "vanilla.Queen Of Sauce Cookbook",
-    "h": "",
-    "d": "",
-    "b": "",
+    "h": "A szószkirálynő szakácskönyve",
+    "d": "Learn every recipe from The Queen of Sauce that is still missing from your kitchen.",
+    "b": "Megtanulod A szószkirálynő tévéműsor összes olyan receptjét, amely még hiányzik a konyhádból.",
     "s": [],
     "f": [
       [

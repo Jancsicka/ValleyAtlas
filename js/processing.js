@@ -1,12 +1,24 @@
 // Machine times use in-game minutes. Special clocks are rendered separately.
 const itemByKey = new Map(data.map(r => [r.k,r]));
-const items = new Map(data.filter(r => !['Guide','People','Quests','Places','Orders','Traits'].includes(r.c)).map(r => [r.n,r]));
+const items = new Map(data.filter(r => !['Guide','People','Quests','Places','Orders','Traits','Groups','Scenery','Props','Monsters','Furniture'].includes(r.c)).map(r => [r.n,r]));
 const routes = new Map();
 const indexRoutes = new Map();
 
 function route(r, machine, product, time, count=1, price=null, other='', amount=1) {
   if (!r) return;
-  const row = {input:r.k,machine,product,time,count,price,other,amount};
+  const output=items.get(product);
+  if(machine==='Fish Pond'&&price==null)price=({'Explosive Ammo':20,'Strawberry Seeds':0,'Wild Bait':15,'Banana Sapling':850,'Mango Sapling':850})[product]??null;
+  const gold=(machine==='Cheese Press'&&r.n.startsWith('Large '))||
+    (machine==='Mayonnaise Machine'&&['Large Egg','Golden Egg','Golden Pheasant Egg'].includes(r.n));
+  if(!Number.isFinite(price)&&output&&hasPrice(output))price=Number(dictOf(output).Price);
+  if(gold&&price)price=Math.floor(price*1.5);
+  if(machine==='Cask'&&price)price*=2;
+  const estimates=machine==='Fish Pond'?pondThresholds[r.k]?.[product]:null;
+  if(estimates){
+    const lo=Math.min(...estimates.map(t=>t[1])),hi=Math.max(...estimates.map(t=>t[2]));
+    amount=hi===lo?lo:lo+'–'+hi;
+  }
+  const row = {input:r.k,machine,product,time,count,price,other,amount,gold,estimates};
   if (!routes.has(r.k)) routes.set(r.k,[]);
   routes.get(r.k).push(row);
   for(const name of [machine,product]) {
@@ -47,6 +59,11 @@ for(const r of data) {
 }
 // Input, machine, output, duration, input quantity, extra ingredient, output quantity.
 const recipes = [
+ ['Wood','Charcoal Kiln','Coal',30,10],
+ ['Driftwood','Wood Chipper','Wood',180,1,'','5–10'],
+ ['Hardwood','Wood Chipper','Wood',180,1,'','5–10'],
+ ['Broken Glasses','Recycling Machine','Refined Quartz',60],
+ ['Fairy Honey','Keg','Mead',600],
  ['Wheat','Keg','Beer',1750],['Hops','Keg','Pale Ale',2250],
  ['Coffee Bean','Keg','Coffee',120,5],['Tea Leaves','Keg','Green Tea',180],
  ['Honey','Keg','Mead',600],['Rice','Keg','Vinegar',600,1,'',2],
@@ -108,17 +125,25 @@ function itemLink(r,label) {
 }
 function machineRow(o) {
   const input=itemByKey.get(o.input);
-  const link=n=>itemLink(items.get(n),items.has(n)?nm(items.get(n)):n);
+  const link=n=>{
+    const ref=items.get(n)||byIngredient.get(norm(n));
+    return itemLink(ref,ref?stripCount(nm(ref)):n);
+  };
   let name=itemLink(input);
   if(o.other==='roe')name+=' · '+link('Roe');
   else if(o.other==='sturgeon')name=link('Sturgeon')+' · '+link('Roe');
   else if(o.other)name+=' + '+link(o.other);
-  const money=o.price>0?' · '+o.price+'g'+(o.amount!==1?t(' each',' / db'):''):'';
-  return '<li class="machineRow"><span>'+(o.count>1?o.count+' × ':'')+name+'</span><b>→</b><span>'+link(o.machine)+'<small>'+clockText(o.time)+'</small></span><b>→</b><span>'+(o.amount!==1?o.amount+' × ':'')+link(o.product)+money+'</span></li>';
+  const quality=o.gold?t(' · Gold',' · Arany'):o.machine==='Cask'?t(' · Iridium',' · Irídium'):'';
+  const requirements=o.estimates?'<small>'+o.estimates.map(([n,min,max])=>
+    Math.max(n,1)+t('+ fish: ','+ hal: ')+(min===max?min:min+'–'+max)+t(' pcs',' db')).join(' · ')+'</small>':'';
+  const unit=o.machine==='Cask'&&o.product==='Wine'?t('2 × base wine price','2 × a bor alapára'):Number.isFinite(o.price)&&o.price>=0?o.price+'g':o.product==='Wine'?t('3 × fruit price','3 × gyümölcsár'):o.product==='Aged Roe'?t('2 × roe price','2 × ikraár'):valueText(items.get(o.product));
+  const batch=o.amount>1&&o.price>0?' = '+o.price*o.amount+'g':o.amount!==1&&o.price>0?t(' each',' / db'):'';
+  const money=quality+' · '+unit+batch;
+  return '<li class="machineRow"><span>'+(o.count>1?o.count+' × ':'')+name+'</span><b>→</b><span>'+link(o.machine)+'<small>'+clockText(o.time)+'</small>'+requirements+'</span><b>→</b><span>'+(o.amount!==1?o.amount+' × ':'')+link(o.product)+money+'</span></li>';
 }
 function processing(r) {
   const rows=routes.get(r.k)||[];
-  const recipes=(indexRoutes.get(r.n)||[]).filter(o=>o.input!==r.k);
+  const recipes=(items.get(r.n)===r?indexRoutes.get(r.n)||[]:[]).filter(o=>o.input!==r.k);
   if(!rows.length&&!recipes.length)return '';
   const group=list=>'<ul class="process">'+list.map(machineRow).join('')+'</ul>';
   const notes=[];
@@ -128,6 +153,10 @@ function processing(r) {
   if(rows.some(o=>o.machine==='Dehydrator'))notes.push(t('Use five of the same kind and quality for drying.','Aszaláshoz öt azonos fajtájú és minőségű darab kell.'));
   if(rows.some(o=>o.time>=1600))notes.push(t('At night machines run faster. Days are approximate.','Éjszaka gyorsabb a feldolgozás. A napokban megadott idő közelítő érték.'));
   if(rows.some(o=>o.machine==='Cask')||r.n==='Cask')notes.push(t('Cellar only. Aging times start at normal quality.','Csak a pincében. Az érlelési idő normál minőségről indul.'));
-  if(rows.some(o=>o.product==='Wine'))notes.push(t('Optional aging: cellar cask → iridium wine in 56 days.','További érlelés a pincében → 56 nap alatt irídium minőségű bor.'));
+  const wine=rows.find(o=>o.product==='Wine'&&o.machine==='Keg');
+  if(wine)notes.push(t('Cellar aging in a cask takes 56 more days to reach iridium quality','Pincében, érlelőhordóban további 56 nap alatt lesz irídium minőségű a bor')+(wine.price?' · '+wine.price*2+'g':'.'));
+  if(rows.some(o=>o.machine==='Wood Chipper'&&r.n==='Hardwood'))notes.push(t('The common output is shown. Hardwood can also give other results.','A leggyakoribb eredmény látható. A keményfa más terméket is adhat.'));
+  if(rows.some(o=>o.machine==='Seed Maker'))notes.push(t('The Seed Maker can also give Mixed Seeds or Ancient Seeds.','A maggyártó vegyes vagy ősi magot is adhat.'));
+
   return '<h2>'+t('Processing','Feldolgozás')+'</h2>'+group(rows)+notes.map(s=>'<p class="sub">'+s+'</p>').join('')+(recipes.length?'<details '+(!rows.length?'open':'')+'><summary>'+t('Related processes','Kapcsolódó feldolgozás')+' ('+recipes.length+')</summary>'+group(recipes)+'</details>':'');
 }

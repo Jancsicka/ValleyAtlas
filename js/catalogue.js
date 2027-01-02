@@ -12,16 +12,17 @@ function setup(){
   $('hu').className=hu?'on':'';
   $('en').className=hu?'':'on';
  $('title').textContent=t('Mod encyclopedia','Modenciklopédia');
- $('subtitle').textContent=t(all+' entries from six mods and the base game. Search by name, location or ingredient.',all+' bejegyzés az alapjátékból és a hat mododból. Keress név, helyszín vagy hozzávaló alapján.');
- $('q').placeholder=t('Search items, villagers, traits…','Tárgy, karakter, tulajdonság…');
+ $('subtitle').textContent=t(all+' entries from five packs and the base game. Search by name, location or ingredient.',all+' bejegyzés az alapjátékból és a öt csomagból. Keress név, helyszín vagy hozzávaló alapján.');
+ $('q').placeholder=t('Search items, villagers, locations…','Tárgy, karakter, helyszín…');
   $('q').ariaLabel=$('q').placeholder;
+ $('book').textContent=t('Search','Keresés');
  $('browse').textContent=t('Browse','Kategóriák');
   $('reset').textContent=t('Reset','Alaphelyzet');
   $('extraText').textContent=t('Include 27 unverified add-on entries','27 nem ellenőrzött kiegészítő tétel mutatása');
  $('combo').textContent=t('✦  Trait calculator','✦  Mutációk kombinálása');
   $('bottom').textContent=t('Unofficial local guide • Select ⓘ for details.','Nem hivatalos helyi útmutató • További információ az ⓘ gombnál.');
  $('shelf').innerHTML=['Cucumber','Fairy Betta','Mountain Mistbloom'].map(n=>data[byName.get(n)]).map(r=>'<button data-id="'+r.id+'" title="'+esc(nm(r))+'">'+icon(r,56)+'</button>').join('');
- select('mod',[['',t('All mods','Minden mod')],...Object.entries(mods),...($('extra').checked?['Bear Family','Eli & Dylan','Sword and Sorcery'].map(x=>[x,x]):[])],'Mod');
+ select('mod',[['',t('All mods','Minden mod')],...Object.entries(mods).filter(([m])=>m!=="C"),...($('extra').checked?['Bear Family','Eli & Dylan','Sword and Sorcery'].map(x=>[x,x]):[])],'Mod');
  select('season',[['',t('All seasons','Minden évszak')],...seasons.map(x=>[x,lab(x)])],t('Season','Évszak'));
  select('sort',[['',t('Featured','Kiemelt')],['az','A–Z'],['price',t('Price ↓','Ár ↓')]],t('Sort','Rendezés'));
   render()
@@ -42,7 +43,7 @@ function card(r) {
   const footer = season || (has(r, 'Splice')
     ? t('Combination', 'Kombináció') : t('View details', 'Részletek'));
   let lead = r.main ? field(r,r.main[0]) + ' · ' + format(...r.main) : summaryText(r);
-  if (r.c === 'Traits' || r.c === 'Guide') lead = t(r.d,r.b);
+  if (r.c === 'Traits' || r.c === 'Guide' || r.c === 'Books') lead = t(r.d,r.b);
   return `<article data-id="${r.id}">
     <div class="line">
       <span class="chip m${r.m[0]}">${optional(r) ? '⚠ ' : ''}${esc(mn(r))}</span>
@@ -64,7 +65,7 @@ const dictOf=r=>Object.fromEntries(r.f);
 
 function render(){
  let q=norm($('q').value),words=q.split(' '),m=$('mod').value,s=$('season').value;
- let base=data.filter(r=>(!optional(r)||$('extra').checked)&&(!m||r.m==m)&&(!only||stars.has(r.k))&&(!s||r.s.includes(s)||r.f.some(([k,v])=>k=='Crab pot'&&v.toLowerCase().includes(s)))&&words.every(w=>r.search.includes(w)));
+ let base=mainRows.filter(r=>(!optional(r)||$('extra').checked)&&(!m||r.m==m)&&(!only||stars.has(r.k))&&(!s||r.s.includes(s)||r.f.some(([k,v])=>k=='Crab pot'&&v.toLowerCase().includes(s)))&&words.every(w=>r.search.includes(w)));
  let list=base.filter(r=>inCat(r,cat)&&(!combo||has(r,'Splice')));
  const score=r=>!q?0:norm(r.n)==q||norm(r.h)==q?0:r.title.startsWith(q)?1:r.title.includes(q)?2:3;
  const so=$('sort').value;

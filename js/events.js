@@ -4,17 +4,24 @@ let lastScroll=0;
 function navigate(){
   const hash=location.hash||'#home';
   const inLab=hash==='#traits';
-  const previous=current;
-  current=hash.startsWith('#item/')?itemByKey.get(decodeURIComponent(hash.slice(6))):null;
-  if(!$('catalogue').hidden && (inLab||current))lastScroll=window.scrollY||0;
+  const peopleView=hash==='#npcs';
+  const inPack=isMap();
+  $("npcPage").hidden=!peopleView;
+  tabs();
+  $('modPage').hidden=!inPack;
+  current=hash.startsWith('#item/')?itemByKey.get(decodeURIComponent(hash.slice(6).split('/')[0])):null;
+  if(!$('catalogue').hidden && (inLab||current||peopleView||inPack))lastScroll=window.scrollY||0;
   $('entry').hidden=!current;
   $('lab').hidden=!inLab;
-  $('catalogue').hidden=!!current||inLab;
+  $('catalogue').hidden=!!current||inLab||peopleView||inPack;
   document.title='Valley Atlas • Stardew Valley';
-  if(inLab)labView();
+  if(peopleView)directory();
+  else if(inPack)showMod();
+  else if(inLab)labView();
   else if(current)details(current);
   else render();
-  window.scrollTo?.(0,current||inLab?0:lastScroll);
+  window.scrollTo?.(0,current||inLab||peopleView||inPack?0:lastScroll);
+  if(inPack&&window.matchMedia?.('(max-width:850px)').matches)$('finds')?.scrollIntoView?.({block:'start'});
 }
 function reset(){
   cat='';page=0;only=combo=false;
@@ -26,12 +33,13 @@ function changeLanguage(value){
   try{localStorage.valleyLang=hu?'hu':'en'}catch{}
   setup();
   if(current)details(current);
-  if(location.hash==='#traits')labView();
+  tabs();if(location.hash==='#npcs')directory();if(isMap())showMod();if(location.hash==='#traits')labView();
 }
 $('en').onclick=()=>changeLanguage(false);
 $('hu').onclick=()=>changeLanguage(true);
 $('info').onclick=info;
-$('book').onclick=$('combo').onclick=()=>{location.hash='traits';window.scrollTo(0,0)};
+$('book').onclick=()=>{location.hash='home';setTimeout(()=>{$('q').focus();$('q').scrollIntoView({block:'center'})},50)};
+$('combo').onclick=()=>{location.hash='traits';window.scrollTo(0,0)};
 $('extra').onchange=()=>{page=0;setup()};
 $('fav').onclick=()=>{only=!only;page=0;render()};
 $('reset').onclick=reset;
