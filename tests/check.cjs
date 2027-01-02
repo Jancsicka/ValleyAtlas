@@ -1,10 +1,10 @@
-const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict');
-const h=fs.readFileSync('index.html','utf8');
-const els={land:{},zone:{},finds:{},parent0:{},parent1:{},outcome:{},close:{}};
-for(const [,k] of h.matchAll(/ id="(.*?)"/g))els[k]={value:'',checked:false,innerHTML:'',textContent:'',showModal(){}};
-const context=vm.createContext({document:{getElementById:k=>els[k],documentElement:{},addEventListener(){}},location:{search:''},URLSearchParams,window:{addEventListener(){}},localStorage:{},console,assert,fs});
-const run=code=>vm.runInContext(code,context);
-for(const [,file]of h.matchAll(/script src="(.*?)"/g))run(fs.readFileSync(file,'utf8'));
+const fs = require('fs'), vm = require('vm'), assert = require('node:assert/strict');
+const h = fs.readFileSync('index.html', 'utf8');
+const els = { land: {}, zone: {}, finds: {}, parent0: {}, parent1: {}, outcome: {}, close: {} };
+for (const [, k] of h.matchAll(/ id="(.*?)"/g)) els[k] = { value: '', checked: false, innerHTML: '', textContent: '', showModal() { } };
+const context = vm.createContext({ document: { getElementById: k => els[k], documentElement: {}, addEventListener() { } }, location: { search: '' }, URLSearchParams, window: { addEventListener() { } }, localStorage: {}, console, assert, fs });
+const run = code => vm.runInContext(code, context);
+for (const [, file] of h.matchAll(/script src="(.*?)"/g)) run(fs.readFileSync(file, 'utf8'));
 run(`
 console.log('all',all,'total',data.length,'prices',data.filter(r=>has(r,'Price')).length,'shops',data.filter(r=>has(r,'Shop')||has(r,'Seed shop')||has(r,'PurchasePrice')).length,'original',data.filter(r=>r.i&&!r.rep).length)
 assert.equal(new Set(data.map(r=>r.k)).size,data.length)
@@ -50,7 +50,7 @@ for(const [key,r] of pairs){
 }
 console.log('Verified',routes.size,'inputs and',Object.keys(fieldMaps).length,'maps')
 `)
-context.slotKeys=Array.from(h.matchAll(/data-slot="([^"]+)"/g),m=>m[1].replaceAll('&amp;','&').replaceAll('&#x27;',"'").replaceAll('&quot;','"'));
+context.slotKeys = Array.from(h.matchAll(/data-slot="([^"]+)"/g), m => m[1].replaceAll('&amp;', '&').replaceAll('&#x27;', "'").replaceAll('&quot;', '"'));
 run(`
 const keys=new Set(slotKeys);
 assert.equal(keys.size,slotKeys.length);

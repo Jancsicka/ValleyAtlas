@@ -1,9 +1,9 @@
 // Valley Atlas • config
-const data=[];
+const data = [];
 
-const $=id=>document.getElementById(id),esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),norm=x=>String(x).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
-const mods={V:'Stardew Valley',S:'Stardew Valley Expanded',R:'Ridgeside Village',E:'East Scarp',L:'Lurking in the Dark',C:'Crop Traits',H:'Hydraulics'},ver={V:'1.6.15',S:'1.15.11',R:'2.5.17',E:'3.0.9',L:'3.0.11',C:'1.0.2',H:'3.1.3'},seasons=['spring','summer','fall','winter'],cats='Fish Crops Seeds Fruit Forage Food Goods People Places Traits Guide Weapons Monsters Loot Items Artifacts Minerals Clothing Animals Furniture Buildings Equipment Props Recipes Quests Orders Powers Rings Hats Books Trinkets Irrigation'.split(' ');
-const dict={
+const $ = id => document.getElementById(id), esc = v => String(v ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;'), norm = x => String(x).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+const mods = { V: 'Stardew Valley', S: 'Stardew Valley Expanded', R: 'Ridgeside Village', E: 'East Scarp', L: 'Lurking in the Dark', C: 'Crop Traits', H: 'Hydraulics' }, ver = { V: '1.6.15', S: '1.15.11', R: '2.5.17', E: '3.0.9', L: '3.0.11', C: '1.0.2', H: '3.1.3' }, seasons = ['spring', 'summer', 'fall', 'winter'], cats = 'Fish Crops Seeds Fruit Forage Food Goods People Places Traits Guide Weapons Monsters Loot Items Artifacts Minerals Clothing Animals Furniture Buildings Equipment Props Recipes Quests Orders Powers Rings Hats Books Trinkets Irrigation'.split(' ');
+const dict = {
   "Source": "Beszerzés",
   "Type": "Típus",
   "Damage": "Sebzés",

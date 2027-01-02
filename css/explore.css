@@ -1,62 +1,333 @@
 /* Atlas and shop counters */
-.overview{grid-template-columns:1fr;max-width:980px;margin:12px auto 28px}
-.legend,.legend span,.personHead,.personTools{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.legend{color:#7a4f30;justify-content:center;font-size:14px;gap:22px}
-.legend span{gap:5px}
-.legend span:first-child{color:#165842}
-#land .marker{display:grid;place-items:center;cursor:pointer;text-decoration:none}
-#land .spot{width:clamp(10px,1vw,15px);background:#146249}
-#land .store{width:clamp(17px,2vw,26px);background:#933e17;color:#fff4d2}
-#land .store svg{width:82%;height:auto}
-#land .marker:is(:hover,:focus-visible,.selected){background:#ffd463;color:#602500;outline:3px solid white;z-index:3;scale:1.13}
-#land .store.selected{pointer-events:auto}
-.backMap{display:inline-block;margin-bottom:16px;font-weight:bold;color:#88441d}
-#shopView input,#shopView select,.personTools input,.personTools select,.planTools select{width:100%;max-width:100%;min-width:0;margin:5px 0;padding:12px;border:1px solid #d5b48b;border-radius:10px;background:#fffcf6;color:#573018;font:inherit}
-.offer,.timeline li{display:grid;grid-template-columns:30px 1fr minmax(0,40%);gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid #ebd6b7;overflow-wrap:anywhere}
-.offer small,.portraits small{display:block;color:#836243}
-.offer strong{text-align:right;color:#835015;font-size:14px}
-.offer a,.portraits a,.preference a,#shopView a{text-decoration:none;color:#673114;font-weight:600}
-.offer a:hover,.preference a:hover{color:#166646}
-.offer .missing,.portraits .missing,.preference .missing{display:none}
-.offer>.spriteWrap{max-width:30px}
-#inventory h3{color:#895128;margin-bottom:4px}
-/* NPC profiles */
-.personTools input{flex:2 1 240px}
-.personTools select{flex:1 1 165px}
-.portraits{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,235px),1fr));gap:13px;margin:20px 0}
-.portraits a,.profileBody,.personHead{border:1px solid #e6c499;background:#fff9ed;border-radius:16px;padding:18px}
-.portraits a{display:flex;align-items:center;gap:14px;font-size:14px;font-weight:400;overflow-wrap:anywhere}
-.portraits a:hover{background:#ffedc8;border-color:#bf804d}
-.portraits b{display:block;font: bold 21px Georgia,serif;margin:3px 0}
-.personHead{margin-top:16px;background:linear-gradient(112deg,#ffedc7,#fff8eb);gap:20px}
-.personHead h1{margin:4px 0}
-.personHead .star{position:static;margin-left:auto}
-.personTabs button{background:#fff8eb;border:1px solid #d4ae83;color:#663517;padding:10px 15px;border-radius:9px}
-.personTabs button.selected{background:#80421e;color:#fff}
-.profileBody{margin-bottom:40px}
-.preference{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:10px}
-.preference>a,.preference>span{display:flex;align-items:center;gap:9px;padding:9px;background:#ffefd4;border-radius:10px}
-.planTools label{display:block;font-weight:600}
-.timeline{list-style:none;padding:0;margin:0}
-.timeline li{grid-template-columns:85px 1fr auto;padding:13px 10px}
-.timeline li:nth-child(odd){background:#ffefd6;border-radius:10px}
-.timeline time{color:#875223;font-variant-numeric:tabular-nums;font-weight:bold}
-.timeline small{color:#956741}
-@media(max-width:850px){
- .legend{gap:6px 12px;font-size:12px}
- .personTools{gap:3px}
- .personTabs button,.sheets a{font-size:13px;padding:8px}
- .profileBody,#finds{padding:12px}
- .personHead{gap:10px}
- .personHead h1{font-size:27px}
- .timeline li{grid-template-columns:64px 1fr auto}
- #land .store{width:16px;border-width:1px}
- #land .spot{width:9px}
+.overview {
+    grid-template-columns: 1fr;
+    max-width: 980px;
+    margin: 12px auto 28px
 }
-#land,#finds{scroll-margin-top:12px}
-#modPage{padding-top:6px}
-#modPage h1{font-size:clamp(28px,3vw,42px);margin:4px 0}
-#modPage>.sheets{padding:9px 0 14px}
-@media(min-width:851px){
- .overview{width:min(100%,max(500px,calc((100vh - 315px)*var(--map-ratio))))}
+
+.legend,
+.legend span,
+.personHead,
+.personTools {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap
+}
+
+.legend {
+    color: #7a4f30;
+    justify-content: center;
+    font-size: 14px;
+    gap: 22px
+}
+
+.legend span {
+    gap: 5px
+}
+
+.legend span:first-child {
+    color: #165842
+}
+
+#land .marker {
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    text-decoration: none
+}
+
+#land .spot {
+    width: clamp(10px, 1vw, 15px);
+    background: #146249
+}
+
+#land .store {
+    width: clamp(17px, 2vw, 26px);
+    background: #933e17;
+    color: #fff4d2
+}
+
+#land .store svg {
+    width: 82%;
+    height: auto
+}
+
+#land .marker:is(:hover, :focus-visible, .selected) {
+    background: #ffd463;
+    color: #602500;
+    outline: 3px solid white;
+    z-index: 3;
+    scale: 1.13
+}
+
+#land .store.selected {
+    pointer-events: auto
+}
+
+.backMap {
+    display: inline-block;
+    margin-bottom: 16px;
+    font-weight: bold;
+    color: #88441d
+}
+
+#shopView input,
+#shopView select,
+.personTools input,
+.personTools select,
+.planTools select {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin: 5px 0;
+    padding: 12px;
+    border: 1px solid #d5b48b;
+    border-radius: 10px;
+    background: #fffcf6;
+    color: #573018;
+    font: inherit
+}
+
+.offer,
+.timeline li {
+    display: grid;
+    grid-template-columns: 30px 1fr minmax(0, 40%);
+    gap: 10px;
+    align-items: center;
+    padding: 11px 0;
+    border-bottom: 1px solid #ebd6b7;
+    overflow-wrap: anywhere
+}
+
+.offer small,
+.portraits small {
+    display: block;
+    color: #836243
+}
+
+.offer strong {
+    text-align: right;
+    color: #835015;
+    font-size: 14px
+}
+
+.offer a,
+.portraits a,
+.preference a,
+#shopView a {
+    text-decoration: none;
+    color: #673114;
+    font-weight: 600
+}
+
+.offer a:hover,
+.preference a:hover {
+    color: #166646
+}
+
+.offer .missing,
+.portraits .missing,
+.preference .missing {
+    display: none
+}
+
+.offer>.spriteWrap {
+    max-width: 30px
+}
+
+#inventory h3 {
+    color: #895128;
+    margin-bottom: 4px
+}
+
+/* NPC profiles */
+.personTools input {
+    flex: 2 1 240px
+}
+
+.personTools select {
+    flex: 1 1 165px
+}
+
+.portraits {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 235px), 1fr));
+    gap: 13px;
+    margin: 20px 0
+}
+
+.portraits a,
+.profileBody,
+.personHead {
+    border: 1px solid #e6c499;
+    background: #fff9ed;
+    border-radius: 16px;
+    padding: 18px
+}
+
+.portraits a {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 14px;
+    font-weight: 400;
+    overflow-wrap: anywhere
+}
+
+.portraits a:hover {
+    background: #ffedc8;
+    border-color: #bf804d
+}
+
+.portraits b {
+    display: block;
+    font: bold 21px Georgia, serif;
+    margin: 3px 0
+}
+
+.personHead {
+    margin-top: 16px;
+    background: linear-gradient(112deg, #ffedc7, #fff8eb);
+    gap: 20px
+}
+
+.personHead h1 {
+    margin: 4px 0
+}
+
+.personHead .star {
+    position: static;
+    margin-left: auto
+}
+
+.personTabs button {
+    background: #fff8eb;
+    border: 1px solid #d4ae83;
+    color: #663517;
+    padding: 10px 15px;
+    border-radius: 9px
+}
+
+.personTabs button.selected {
+    background: #80421e;
+    color: #fff
+}
+
+.profileBody {
+    margin-bottom: 40px
+}
+
+.preference {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 190px), 1fr));
+    gap: 10px
+}
+
+.preference>a,
+.preference>span {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px;
+    background: #ffefd4;
+    border-radius: 10px
+}
+
+.planTools label {
+    display: block;
+    font-weight: 600
+}
+
+.timeline {
+    list-style: none;
+    padding: 0;
+    margin: 0
+}
+
+.timeline li {
+    grid-template-columns: 85px 1fr auto;
+    padding: 13px 10px
+}
+
+.timeline li:nth-child(odd) {
+    background: #ffefd6;
+    border-radius: 10px
+}
+
+.timeline time {
+    color: #875223;
+    font-variant-numeric: tabular-nums;
+    font-weight: bold
+}
+
+.timeline small {
+    color: #956741
+}
+
+@media(max-width:850px) {
+    .legend {
+        gap: 6px 12px;
+        font-size: 12px
+    }
+
+    .personTools {
+        gap: 3px
+    }
+
+    .personTabs button,
+    .sheets a {
+        font-size: 13px;
+        padding: 8px
+    }
+
+    .profileBody,
+    #finds {
+        padding: 12px
+    }
+
+    .personHead {
+        gap: 10px
+    }
+
+    .personHead h1 {
+        font-size: 27px
+    }
+
+    .timeline li {
+        grid-template-columns: 64px 1fr auto
+    }
+
+    #land .store {
+        width: 16px;
+        border-width: 1px
+    }
+
+    #land .spot {
+        width: 9px
+    }
+}
+
+#land,
+#finds {
+    scroll-margin-top: 12px
+}
+
+#modPage {
+    padding-top: 6px
+}
+
+#modPage h1 {
+    font-size: clamp(28px, 3vw, 42px);
+    margin: 4px 0
+}
+
+#modPage>.sheets {
+    padding: 9px 0 14px
+}
+
+@media(min-width:851px) {
+    .overview {
+        width: min(100%, max(500px, calc((100vh - 315px)*var(--map-ratio))))
+    }
 }

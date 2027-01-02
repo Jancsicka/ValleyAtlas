@@ -73,7 +73,7 @@ function details(r){
  (blank?'<div class="note">'+t('Acquisition not confirmed in these files.','A megszerzés módját a fájlok alapján nem tudtam igazolni.')+'</div>':'')+
  '<h2>'+t('Details','Részletek')+'</h2>'+(r.s.length&&r.c!=='People'?'<div class="fact"><b>'+t('Season','Évszak')+'</b>'+seasonText(r)+'</div>':'')+body+
  '</div><div class="infobox"><div class="line"><strong>'+lab(r.c)+'</strong><span class="push"></span>'+star(r)+'</div><div class="art">'+icon(r,114)+'</div><div class="sub">'+esc(mn(r))+' '+(ver[r.m]||'')+'</div>'+priceBar(r)+
- '<p class="sub">'+t('Missing price = unknown or not applicable. Shop conditions and professions may change prices.','Hiányzó ár esetén nincs igazolt adat, vagy az ár nem értelmezhető. A bolti feltételek és szakmák befolyásolhatják az összegeket.')+'</p>'+
+ 
  (r.c==='Guide'||r.c==='Traits'?'<a href="'+routeURL('#traits')+'">'+t('Read Crop Traits guide','Crop Traits útmutató')+'</a>':'')+'</div></div>';
 }
 

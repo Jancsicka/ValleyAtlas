@@ -1,14 +1,19 @@
-<!doctype html><html lang="en"><meta charset="utf-8">
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
 <title>Valley Atlas</title>
 <script>
-// Static hosts with a custom error page, including project subfolders.
-const path=location.pathname;
-const start=path.search(/\/(?:residents|maps|items|locations|crop-traits)(?:\/|$)/);
-if(start>=0){
- const dest=new URL(location.origin);
- dest.pathname=path.slice(0,start)+'/';
- dest.searchParams.set('atlas-path',path);
- location.replace(dest.href);
-}
+    // Static hosts with a custom error page, including project subfolders.
+    const path = location.pathname;
+    const start = path.search(/\/(?:residents|maps|items|locations|crop-traits)(?:\/|$)/);
+    if (start >= 0) {
+        const dest = new URL(location.origin);
+        dest.pathname = path.slice(0, start) + '/';
+        dest.searchParams.set('atlas-path', path);
+        location.replace(dest.href);
+    }
 </script>
-<h1>Valley Atlas</h1><p>Page not found.</p></html>
+<h1>Valley Atlas</h1>
+<p>Page not found, try again, or not, idc ._.</p>
+
+</html>
