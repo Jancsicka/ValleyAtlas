@@ -157,3 +157,15 @@ for(const lang of [false,true]){
 }
 console.log("Profiles verified");
 `)
+run(`
+hu=false;
+buildRoutes();
+assert.equal(paths.get('#npcs'),'residents');
+assert.equal(paths.get('#mod/R'),'maps/ridgeside-village');
+assert.equal(paths.get('#item/vanilla.Abigail/daily'),'residents/abigail/daily-routine');
+for(const [key,path] of paths){
+ assert.ok(/^[a-z0-9/-]*$/.test(path),path);
+ if(path&&!/^#mod\\/[A-Z]$/.test(key))assert.equal(routeKeys.get(path),key);
+}
+console.log('Verified clean URLs:',routeKeys.size);
+`)

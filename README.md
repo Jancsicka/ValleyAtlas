@@ -1,5 +1,16 @@
 # Valley Atlas • Stardew Valley 1.6.15
 
+## 3.2 – Olvasható webcímek
+
+Webkiszolgálón a lakók listája a `/residents`, Abigail napirendje a `/residents/abigail/daily-routine`, a tárgyak például az `/items/amethyst`, a térképek például a `/maps/ridgeside-village` címen érhetők el. A címek angolul maradnak nyelvváltáskor is. Az útvonalakat a js/routes.js kezeli. A korábbi könyvjelzőket is megnyithatod.
+
+Közzétételkor a ValleyAtlas mappa teljes tartalmát másold a webhely publikált könyvtárába, a rejtett fájlokkal együtt. Az index.html és a 404.html egymás mellett legyen.
+
+- GitHub Pages esetén a 404.html visszairányítja a közvetlen hivatkozásokat az alkalmazáshoz. A böngésző az eredeti olvasható címet állítja vissza. Az első kérés ilyenkor 404-es állapotkódot adhat.
+- Netlify esetén a _redirects, Vercel esetén a vercel.json, Apache esetén az engedélyezett mod_rewrite és a .htaccess gondoskodik a közvetlen megnyitásról.
+- Más tárhelyen a residents, maps, items, locations és crop-traits útvonalakra és az alattuk lévő címekre az index.html tartalmát kell visszaadni a cím átírása nélkül. Ezeket a szavakat ne használd a projekt saját gyökérmappájának neveként.
+- Helyi teszteléshez futtasd a ValleyAtlas mappában a `node preview.cjs` parancsot, majd nyisd meg a http://127.0.0.1:4173 címet. A szerverhez csak Node.js kell. Egyszerű fájlmegnyitáskor a korábbi # alapú navigáció marad használatban.
+
 ## Megnyitás
 
 Csomagold ki a teljes ZIP-et. Az index.html fájlt dupla kattintással megnyithatod Chrome-ban, Edge-ben vagy Firefoxban. A mappaszerkezet maradjon egyben. Visual Studio Code-ban a File → Open Folder paranccsal nyisd meg a ValleyAtlas mappát. A Live Server opcionális.

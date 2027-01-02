@@ -22,7 +22,7 @@ function labView(){
   const sorted=[...traits].sort((a,b)=>nm(a).localeCompare(nm(b),hu?'hu':'en'));
   const box=i=>'<label>'+t('Parent ','Szülő ')+(i+1)+'<select id="parent'+i+'">'+sorted.map(r=>
     '<option value="'+esc(r.n)+'" '+(parents[i]===r.n?'selected':'')+'>'+esc(nm(r))+(hu?' · '+esc(r.n):'')+'</option>').join('')+'</select></label>';
-  $('lab').innerHTML='<a href="#home">← '+t('Encyclopedia','Enciklopédia')+'</a>'+
+  $('lab').innerHTML='<a href="'+routeURL('#home')+'">← '+t('Encyclopedia','Enciklopédia')+'</a>'+
     '<h1>Crop Traits</h1><p class="intro">'+t(
       'Crops can mutate as they sprout and carry up to three traits. To cross two strains of the same crop, place five of each in the Seed Splicer. Each parent supplies one part of a combination. The outcome is a possibility, not a guarantee.',
       'A növények csírázáskor mutálódhatnak, és legfeljebb három tulajdonságuk lehet. A Seed Splicer két rekeszébe tegyél 5–5 darabot ugyanazon növény két változatából. Mindkét szülő egy-egy tulajdonságot ad a kombinációhoz. Az eredmény lehetséges, de nem garantált.')+'</p>'+

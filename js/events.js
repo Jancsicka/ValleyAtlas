@@ -1,8 +1,8 @@
-// Hash routes support browser Back without losing catalogue filters.
+// Page routes support browser Back without losing catalogue filters.
 let current=null;
 let lastScroll=0;
 function navigate(){
-  const hash=location.hash||'#home';
+  const hash=currentRoute()||'#home';
   const inLab=hash==='#traits';
   const peopleView=hash==='#npcs';
   const inPack=isMap();
@@ -33,13 +33,13 @@ function changeLanguage(value){
   try{localStorage.valleyLang=hu?'hu':'en'}catch{}
   setup();
   if(current)details(current);
-  tabs();if(location.hash==='#npcs')directory();if(isMap())showMod();if(location.hash==='#traits')labView();
+  tabs();if(currentRoute()==='#npcs')directory();if(isMap())showMod();if(currentRoute()==='#traits')labView();
 }
 $('en').onclick=()=>changeLanguage(false);
 $('hu').onclick=()=>changeLanguage(true);
 $('info').onclick=info;
-$('book').onclick=()=>{location.hash='home';setTimeout(()=>{$('q').focus();$('q').scrollIntoView({block:'center'})},50)};
-$('combo').onclick=()=>{location.hash='traits';window.scrollTo(0,0)};
+$('book').onclick=()=>{visit('#home');setTimeout(()=>{$('q').focus();$('q').scrollIntoView({block:'center'})},50)};
+$('combo').onclick=()=>{visit('#traits');window.scrollTo(0,0)};
 $('extra').onchange=()=>{page=0;setup()};
 $('fav').onclick=()=>{only=!only;page=0;render()};
 $('reset').onclick=reset;
@@ -64,13 +64,9 @@ document.addEventListener('click',e=>{
   }else if('id' in x)go(data[x.id]);
   else if('clear'in x)reset();
   else if('cat'in x){
-    if(x.cat==='Traits'||x.cat==='Guide'){location.hash='traits';return}
+    if(x.cat==='Traits'||x.cat==='Guide'){visit('#traits');return}
     cat=x.cat;page=0;render();if(scrollY>250)$('tools').scrollIntoView();
   }else if('step'in x){page+=Number(x.step);render();$('tools').scrollIntoView()}
 });
-window.addEventListener('hashchange',navigate);
 setup();
-const oldURL=new URLSearchParams(location.search);
-if(!location.hash&&oldURL.has('id'))location.hash=href({k:oldURL.get('id')});
-else if(!location.hash&&oldURL.has('guide'))location.hash='traits';
-navigate();
+startRoutes();
