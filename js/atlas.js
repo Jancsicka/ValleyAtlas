@@ -4,11 +4,11 @@ const terrain = {
   island: ['Island', 'Sziget'], rail: ['Transport', 'Közlekedés'], desert: ['Desert', 'Sivatag'], mountain: ['Mountain', 'Hegyvidék']
 };
 const modRows = m => mainRows.filter(r => r.m === m);
-const destination = m => m === 'C' ? '#traits' : '#mod/' + m;
+const destination = m => m === 'CropTraits' ? 'Croptraits' : 'Mods/' + m;
 function tabs() {
-  const keys = ['V', 'S', 'R', 'E', 'L', 'C'];
-  $('tabs').innerHTML = [['#home', t('All entries', 'Főoldal')], ['#npcs', t('Residents', 'Lakosok')], ...keys.map(m => [destination(m), mods[m]])].map(([url, label]) =>
-    '<a href="' + url + '" ' + ((location.hash || '#home').split('/').slice(0, 2).join('/') === url ? 'aria-current="page"' : '') + '>' + label + '</a>').join('');
+  const keys = ['Valley', 'SVE', 'RSV', 'ES', 'LurkDark', 'CropTraits'];
+  $('tabs').innerHTML = [['All entries', t('All entries', 'Főoldal')], ['Residents', t('Residents', 'Lakosok')], ...keys.map(m => [destination(m), mods[m]])].map(([url, label]) =>
+    '<a href="' + url + '" ' + ((location.hash || 'All entries').split('/').slice(0, 2).join('/') === url ? 'aria-current="page"' : '') + '>' + label + '</a>').join('');
 }
 function parseArea(line) {
   const [point, name, type, keys = '', people = '', photo] = line.split('|');
@@ -18,10 +18,10 @@ function parseArea(line) {
 const mapSets = Object.fromEntries(Object.entries(regionMaps).map(([m, list]) => [m, list.map(([name, src, w, h, body]) => ({
   name, src, w, h, areas: body.trim().split('\n').map(parseArea)
 }))]));
-const isMap = () => /^#mod\/[VSREL](?:\/|$)/.test(location.hash || '');
-const mapPath = (m, p, i) => '#mod/' + m + '/' + p + '/' + i;
+const isMap = () => /^Mod\/[VSREL](?:\/|$)/.test(location.hash || '');
+const mapPath = (m, p, i) => 'Mods/' + m + '/' + p + '/' + i;
 function areaMatches(m, z) {
-  const allowed = m === 'S' ? ['S', 'V'] : m === 'L' ? ['L'] : m === 'E' ? ['E', 'L'] : [m];
+  const allowed = m === 'SVE' ? ['SVE', 'Valley'] : m === 'LurkDark' ? ['LurkDark'] : m === 'ES' ? ['ES', 'LurkDark'] : [m];
   const groups = new Map();
   function add(label, r) {
     if (!groups.has(label)) groups.set(label, new Set());
@@ -29,8 +29,8 @@ function areaMatches(m, z) {
     groups.get(label).add(r);
   }
   for (const r of mainRows) {
-    if (!allowed.includes(r.m) && !(z.people.includes(r.n) && r.c === 'People' && r.m === 'V')) continue;
-    if (r.c === 'People' && z.people.includes(r.n) && !(r.m === 'V' && data.some(other => other.m === m && other.m !== 'V' && other.n === r.n && other.c === 'People'))) add(t('People & visitors', 'Lakók és látogatók'), r);
+    if (!allowed.includes(r.m) && !(z.people.includes(r.n) && r.c === 'People' && r.m === 'Valley')) continue;
+    if (r.c === 'People' && z.people.includes(r.n) && !(r.m === 'Valley' && data.some(other => other.m === m && other.m !== 'Valley' && other.n === r.n && other.c === 'People'))) add(t('People & visitors', 'Lakók és látogatók'), r);
     if (r.c === 'Places' && z.keys.includes(r.n)) add(t('Locations', 'Helyszínek'), r);
     for (const [k, v] of r.f) {
       if (typeof v !== 'string') continue;
@@ -70,12 +70,12 @@ function showMod() {
   const list = mapSets[m], p = list[+pp] ? +pp : 0, world = list[p], shops = markets[m]?.[p] || [];
   const shop = shops[id?.slice(1)] && id.startsWith('s') ? shops[id.slice(1)] : null;
   const zone = world.areas[+id], open = !!(shop || zone);
-  const base = '#mod/' + m + '/' + p;
+  const base = 'Mod/' + m + '/' + p;
   const link = (key, label) => '<a href="' + base + '/' + key + '" class="' + (id === String(key) ? 'selected' : '') + '">' + esc(label) + '</a>';
   const pin = (x, y, key, label, isStore) => '<a href="' + base + '/' + key + '" class="marker ' + (isStore ? 'store' : 'spot') + (id === String(key) ? ' selected' : '') + '" style="left:' + 100 * x / world.w + '%;top:' + 100 * y / world.h + '%" title="' + esc(label) + '" aria-label="' + esc(label) + '">' + (isStore ? storefront : '') + '</a>';
   document.title = world.name + ' • Valley Atlas';
   $('modPage').innerHTML = '<div class="eyebrow">Valley Atlas · ' + ver[m] + '</div><h1>' + mods[m] + '</h1>' +
-    (list.length === 1 ? '' : '<div class="sheets">' + list.map((s, j) => '<a class="' + (p === j ? 'selected' : '') + '" href="#mod/' + m + '/' + j + '">' + esc(j === 0 ? t('Overview', 'Áttekintés') : s.name) + '</a>').join('') + '</div>') +
+    (list.length === 1 ? '' : '<div class="sheets">' + list.map((s, j) => '<a class="' + (p === j ? 'selected' : '') + '" href="Mod/' + m + '/' + j + '">' + esc(j === 0 ? t('Overview', 'Áttekintés') : s.name) + '</a>').join('') + '</div>') +
     '<div class="legend"><span>● ' + t('Places', 'Helyszínek') + '</span>' + (shops.length ? '<span>' + storefront + ' ' + t('Shops', 'Üzletek') + '</span>' : '') + '<span>' + t('Approximate districts · ↗ off map', 'Hozzávetőleges körzetek · ↗ térképen kívül') + '</span></div>' +
     '<div style="--map-ratio:' + world.w / world.h + '" class="expedition ' + (open ? '' : 'overview') + '"><div><div id="land" style="aspect-ratio:' + world.w + '/' + world.h + '"><img alt="' + esc(world.name) + '" src="assets/atlas/' + world.src + '">' +
     world.areas.map((a, j) => pin(a.x, a.y, j, a.name, false)).join('') + shops.map(([x, y, name], j) => pin(x, y, 's' + j, name, true)).join('') + '</div></div>' +
